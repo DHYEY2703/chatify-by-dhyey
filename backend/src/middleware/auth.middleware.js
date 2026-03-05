@@ -1,6 +1,10 @@
 import jwt from "jsonwebtoken";
 import User from "../models/user.model.js";
 
+
+// This middleware is used to protect the routes that require authentication. 
+// It checks if the user has a valid JWT token in the cookies and if the token is valid, it allows the user to access the protected route. 
+// If the token is not valid or not present, it returns an error response.
 export const protectRoute = async (req, res, next) => {
   try {
     const token = req.cookies.jwt;

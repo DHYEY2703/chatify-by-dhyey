@@ -3,6 +3,8 @@ import User from "../models/user.model.js";
 import bcrypt from "bcryptjs";
 import cloudinary from "../lib/cloudinary.js";
 
+
+//this function is used to handle the user signup process.
 export const signup = async (req, res) => {
   const { fullName, email, password } = req.body;
   try {
@@ -32,6 +34,7 @@ export const signup = async (req, res) => {
       generateToken(newUser._id, res);
       await newUser.save();
 
+      // Return the user data in the response, excluding the password field for security reasons.
       res.status(201).json({
         _id: newUser._id,
         fullName: newUser.fullName,
@@ -47,6 +50,8 @@ export const signup = async (req, res) => {
   }
 };
 
+
+//function used to handle the userlogin process.
 export const login = async (req, res) => {
   const { email, password } = req.body;
   try {
@@ -56,6 +61,7 @@ export const login = async (req, res) => {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
+    // Compare the provided password with the hashed password stored in the database using bcrypt's compare function.
     const isPasswordCorrect = await bcrypt.compare(password, user.password);
     if (!isPasswordCorrect) {
       return res.status(400).json({ message: "Invalid credentials" });
@@ -75,7 +81,12 @@ export const login = async (req, res) => {
   }
 };
 
+
+//function used to handle the user logout process.
 export const logout = (req, res) => {
+
+  //we clear the JWT token from the cookies by setting it to an empty string and setting the maxAge to 0. 
+  // This effectively removes the token from the client's browser, logging the user out of the application.
   try {
     res.cookie("jwt", "", { maxAge: 0 });
     res.status(200).json({ message: "Logged out successfully" });
@@ -85,6 +96,8 @@ export const logout = (req, res) => {
   }
 };
 
+
+// This function is used to handle the user profile update process, specifically for updating the user's profile picture.
 export const updateProfile = async (req, res) => {
   try {
     const { profilePic } = req.body;
@@ -94,6 +107,8 @@ export const updateProfile = async (req, res) => {
       return res.status(400).json({ message: "Profile pic is required" });
     }
 
+
+    // Upload the new profile picture to Cloudinary and get the secure URL of the uploaded image.
     const uploadResponse = await cloudinary.uploader.upload(profilePic);
     const updatedUser = await User.findByIdAndUpdate(
       userId,
@@ -108,6 +123,9 @@ export const updateProfile = async (req, res) => {
   }
 };
 
+
+// This function is used to check if the user is authenticated or not. 
+// It returns the user data if the user is authenticated, otherwise it returns an error response.
 export const checkAuth = (req, res) => {
   try {
     res.status(200).json(req.user);

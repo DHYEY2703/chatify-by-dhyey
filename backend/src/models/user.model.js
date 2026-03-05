@@ -24,6 +24,8 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+//"User" is the name of the collection in the database that will be created to store the user documents.
 const User = mongoose.model("User", userSchema);
+
 
 export default User;

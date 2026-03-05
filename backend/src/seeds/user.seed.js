@@ -98,8 +98,11 @@ const seedUsers = [
     password: "123456",
     profilePic: "https://randomuser.me/api/portraits/men/7.jpg",
   },
+  
 ];
 
+
+// Function to seed the database with the sample users
 const seedDatabase = async () => {
   try {
     await connectDB();
@@ -111,5 +114,5 @@ const seedDatabase = async () => {
   }
 };
 
-// Call the function
+// Call the function to seed the database
 seedDatabase();
